@@ -1,0 +1,36 @@
+# Python 运行缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 玩家本地存档、错题本与运行日志（不入库）
+save_data.json
+wrong_book.json
+debug.log
+*.log
+
+# 自动重建的题库合并缓存（由 3 个源题库文件启动时自动生成）
+question_bank_merged_v4_cache.json
+question_bank_merged_v4_cache.meta.json
+
+# 原始未压缩 AI 大图与未使用的中间美术目录（运行时只读 assets/ready/ 与 assets/fonts/）
+assets/v4_raw/
+assets/v3_raw/
+assets/heroes/
+assets/maps/
+assets/monsters/
+assets/mounts/
+assets/pets/
+assets/weapons/
+assets/videos/
+
+# 本地开发备份与临时文件
+*.bak
+*.bak_v4
+*.tmp
+~$*
+
+# 系统文件
+.DS_Store
+Thumbs.db
