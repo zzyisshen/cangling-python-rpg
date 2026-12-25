@@ -2,9 +2,33 @@
 
 **作者：张致远**
 
-一款将「全国计算机等级考试二级 Python」题库练习融入幻想角色扮演战斗的桌面游戏。基于 **Python 自带 Tkinter 界面库 + Pillow 图像渲染库** 开发，无需游戏引擎、无需联网、无需数据库。
+> ## 🌐 在线直接玩（手机 / 电脑浏览器免登录，无需安装）
+>
+> **👉 https://zzyisshen.github.io/cangling-python-rpg/**
+>
+> 网页版完整内置 **56,423 道**去重精编题库、1,700+ 张 AI 美术原画与全部养成/战斗系统，点开链接即可游玩；进度自动保存在当前浏览器本地，并支持导出/导入 JSON 存档跨设备续玩。
 
-> 依赖仅 `Pillow` 一个第三方包（`pip install pillow` 即可），其余全部为 Python 标准库。早期控制台版本 `game.py` 为纯标准库。
+一款将「全国计算机等级考试二级 Python」题库练习融入幻想角色扮演战斗的游戏，提供 **网页在线版（HTML5 Canvas 原生引擎）** 与 **桌面客户端（Python Tkinter）** 双版本。
+
+- **网页版**：零第三方库原生 HTML5 + JavaScript，部署于 GitHub Pages（源码位于 `docs/`，由 `web_tools/build_index.py` 构建，运行 `node web_tools/qa_browser.mjs` 可执行浏览器全流程自动化测试）。
+- **桌面版**：基于 **Python 自带 Tkinter 界面库 + Pillow 图像渲染库** 开发，无需游戏引擎、无需数据库。依赖仅 `Pillow` 一个第三方包（`pip install pillow`），其余全部为 Python 标准库；早期控制台版本 `game.py` 为纯标准库。
+
+## 实机画面预览（网页版原生渲染）
+
+| 开场署名与贴地站姿 | 单屏战斗与 Python 答题 |
+| --- | --- |
+| ![开场画面](docs/screenshots/01-splash.jpg) | ![战斗画面](docs/screenshots/02-battle.jpg) |
+
+| 神格进化与神阶招式 | 灵宠四阶进化 |
+| --- | --- |
+| ![技能学派](docs/screenshots/03-skills.jpg) | ![灵宠进化](docs/screenshots/04-pets.jpg) |
+
+### 本地离线打开网页版
+网页版无需联网也可在本地游玩：将仓库中的 `docs/` 文件夹下载到本地，用浏览器直接双击打开 `docs/index.html` 即可（题库以普通 `<script>` 分片同步加载，不受浏览器 `file://` 的 fetch 跨域限制）。
+
+### 网页版操作说明
+- 鼠标点击或键盘快捷键均可：战斗出招按 `Q`（普攻）/ `W` / `E` / `R` / `T`（四技能槽）/ `Z`（灵宠助战），答题按 `1~4` 或 `A/B/C/D`，错题解析按 `空格` / `Enter` 确认。
+- 存档自动保存在浏览器 `localStorage` 中；在「设置」里可导出 JSON 备份并导入到另一台电脑或手机浏览器。
 
 ## 玩法与核心特性
 
