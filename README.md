@@ -31,7 +31,7 @@
    ```bash
    python game_gui.py
    ```
-   首次启动会从 `question_bank.json`、`question_bank_extra.json`、`question_bank_v4_extra.json` 自动合并题库并生成本地缓存（约 2 秒），后续启动约 1 秒完成加载。
+   首次启动会从 `question_bank.json`、`question_bank_extra.json` 和 `question_bank_v4_extra_part1~3.json`（3 个分片自动按序合并）生成题库缓存（约 2 秒），后续启动约 1 秒完成加载。若本地存在合并版 `question_bank_v4_extra.json`，会优先读取合并版。
 
 ### 基本操作
 - 全程鼠标点击：开场点击任意处进入主页。
@@ -47,7 +47,7 @@
 - `assets/manifest.json`：美术资源键名映射表（全部指向 `assets/ready/`）
 - `assets/ready/`：游戏运行时直接读取的 WebP 美术资源
 - `assets/fonts/`：Noto Serif SC 与 Noto Sans SC 可变字体
-- `question_bank*.json`：三份源题库文件（共约 5.2 万条，合并去重后 56,423 道）
+- `question_bank.json`、`question_bank_extra.json`、`question_bank_v4_extra_part1~3.json`：源题库文件（其中 V4 扩充题库拆为 3 个分片，合并去重后共 56,423 道）
 
 ## 许可声明
 

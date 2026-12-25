@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 V4 题库合并与解析补全（5 万题支撑）：
-1. 按规范化题干合并 question_bank.json + question_bank_extra.json + question_bank_v4_extra.json；
+1. 按规范化题干合并 question_bank.json + question_bank_extra.json + question_bank_v4_extra.json（或 part1~3 分片）；
 2. 为旧题补齐三段式解析：【本题解析】【相关知识点与易混概念】【配套小例子（代码片段）】；
 3. 使用本地缓存文件加速二次启动（校验源文件大小与修改时间，变更自动重建）。
 """
@@ -70,10 +70,16 @@ def enrich(q):
 def load_bank(g, app):
     """合并并校验题库，带磁盘缓存加速启动。"""
     base = Path(g.BASE_DIR)
+    v4_single = base / "question_bank_v4_extra.json"
+    if v4_single.exists():
+        v4_sources = [v4_single]
+    else:
+        # 公开仓库中拆分成的 3 个分片，按序合并与原单文件完全等价
+        v4_sources = [base / f"question_bank_v4_extra_part{i}.json" for i in (1, 2, 3)]
     sources = [
         base / "question_bank.json",
         base / "question_bank_extra.json",
-        base / "question_bank_v4_extra.json",
+        *v4_sources,
     ]
     cache_path = base / "question_bank_merged_v4_cache.json"
     meta_path = base / "question_bank_merged_v4_cache.meta.json"

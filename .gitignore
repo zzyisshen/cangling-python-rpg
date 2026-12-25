@@ -14,6 +14,9 @@ debug.log
 question_bank_merged_v4_cache.json
 question_bank_merged_v4_cache.meta.json
 
+# 本地合并题库文件（仓库内以 question_bank_v4_extra_part1~3.json 分片提供）
+question_bank_v4_extra.json
+
 # 原始未压缩 AI 大图与未使用的中间美术目录（运行时只读 assets/ready/ 与 assets/fonts/）
 assets/v4_raw/
 assets/v3_raw/
